@@ -529,6 +529,12 @@ void MainWindow::on_switchCharacterTab()
 
 void MainWindow::on_plotSingularCurve()
 {
+    if(m_loadSParameterFile[m_currentSnpFileVariant].sparametrRI.empty())
+    {
+        QMessageBox::warning(this, "Warning",
+                             "S parameter is empty.");
+        return;
+    }
     ui->customplot->clearGraphs();
 
 
